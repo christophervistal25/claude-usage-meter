@@ -2,18 +2,21 @@
   "name": "claude-usage",
   "version": "1.0.0",
   "description": "Desktop system tray app for Claude Code usage limits",
+  "author": "Christopher <vistalchris@gmail.com>",
   "main": "main.js",
   "scripts": {
     "start": "electron . --no-sandbox",
-    "build:linux": "npx electron-builder --linux",
-    "build:mac": "npx electron-builder --mac",
-    "build:win": "npx electron-builder --win",
-    "build:all": "npx electron-builder --linux --mac --win",
+    "icon": "node scripts/generate-icon.js",
+    "build:linux": "node scripts/generate-icon.js && npx electron-builder --linux",
+    "build:mac": "node scripts/generate-icon.js && npx electron-builder --mac",
+    "build:win": "node scripts/generate-icon.js && npx electron-builder --win",
+    "build:all": "node scripts/generate-icon.js && npx electron-builder --linux --mac --win",
     "postinstall": "electron-builder install-app-deps || true"
   },
   "build": {
     "appId": "com.claude-usage.app",
     "productName": "Claude Usage",
+    "icon": "build/icon.png",
     "files": [
       "main.js",
       "preload.js",
@@ -26,7 +29,7 @@
     "linux": {
       "target": ["AppImage", "deb"],
       "category": "Utility",
-      "icon": null
+      "maintainer": "Christopher <vistalchris@gmail.com>"
     },
     "mac": {
       "target": ["dmg", "zip"],
