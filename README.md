@@ -8,7 +8,7 @@ No ESP32 needed. Runs right in your system tray.
 
 ## Features
 
-- **Real-time usage** — session & weekly utilization with circular gauges
+- **On-demand usage** — session & weekly utilization with circular gauges, manual refresh only
 - **Animated mascot** — pixel-art Clawd reacts to your usage level (idle → coding → dancing → chaos)
 - **Account info** — shows email and subscription plan
 - **Manual refresh** — ↻ button or right-click menu, no wasteful auto-polling
