@@ -1,0 +1,43 @@
+{
+  "name": "claude-usage",
+  "version": "1.0.0",
+  "description": "Desktop system tray app for Claude Code usage limits",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "build:linux": "npx electron-builder --linux",
+    "build:mac": "npx electron-builder --mac",
+    "build:win": "npx electron-builder --win",
+    "build:all": "npx electron-builder --linux --mac --win",
+    "postinstall": "electron-builder install-app-deps || true"
+  },
+  "build": {
+    "appId": "com.claude-usage.app",
+    "productName": "Claude Usage",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "style.css",
+      "package.json",
+      "sprites.json"
+    ],
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Utility",
+      "icon": null
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.utilities"
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Usage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <canvas id="spriteCanvas" width="40" height="40"></canvas>
+    <span class="title">Claude Usage</span>
+    <button class="refresh-btn" id="refreshBtn">↻</button>
+  </div>
+
+  <div class="account" id="accountInfo">—</div>
+
+  <div class="gauges">
+    <div class="gauge-wrap">
+      <canvas id="sessionGauge" width="100" height="100"></canvas>
+      <div class="gauge-label">
+        <span class="gauge-pct" id="sessionPct">--</span>
+        <span class="gauge-sub">session</span>
+      </div>
+    </div>
+    <div class="gauge-wrap">
+      <canvas id="weeklyGauge" width="100" height="100"></canvas>
+      <div class="gauge-label">
+        <span class="gauge-pct" id="weeklyPct">--</span>
+        <span class="gauge-sub">weekly</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info" id="sessionReset">Resets in --</div>
+  <div class="info" id="weeklyReset">Resets in --</div>
+  <div class="status" id="statusBadge">⏳ Waiting...</div>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>
